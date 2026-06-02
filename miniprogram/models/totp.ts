@@ -24,7 +24,10 @@ export interface TotpFormData {
   sortOrder?: number
 }
 
-export interface TotpDisplayAccount extends TotpAccount {
+export interface TotpDisplayAccount {
+  id: string
+  issuer: string
+  accountName: string
   code: string
   groupedCode: string
   remaining: number

@@ -3,6 +3,7 @@ import { hashToken, now, randomId, randomToken } from './crypto.js';
 import { ensureUserVault } from './vault.js';
 
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_ACTIVE_SESSIONS_PER_USER = 5;
 
 export async function handleLogin(request, env) {
   const configError = requireEnv(env, ['DB', 'WX_APPID', 'WX_SECRET', 'TOKEN_SECRET', 'VAULT_MASTER_KEY']);
@@ -24,6 +25,7 @@ export async function handleLogin(request, env) {
   const timestamp = now();
   const user = await upsertUser(env.DB, wxResult, timestamp);
   await ensureUserVault(env, user.id);
+  await cleanupExpiredSessions(env.DB, user.id, timestamp);
 
   const token = randomToken();
   const tokenHash = await hashToken(token, env.TOKEN_SECRET);
@@ -39,14 +41,11 @@ export async function handleLogin(request, env) {
     `)
     .bind(sessionId, user.id, tokenHash, expiresAt, timestamp, timestamp)
     .run();
+  await pruneActiveSessions(env.DB, user.id);
 
   return createJsonResponse({
     token,
-    expiresIn: Math.floor(SESSION_TTL_MS / 1000),
-    user: {
-      id: user.id,
-      openid: user.openid
-    }
+    expiresIn: Math.floor(SESSION_TTL_MS / 1000)
   });
 }
 
@@ -101,4 +100,38 @@ async function upsertUser(db, wxResult, timestamp) {
     .run();
 
   return user;
+}
+
+async function cleanupExpiredSessions(db, userId, timestamp) {
+  await db
+    .prepare('DELETE FROM login_sessions WHERE user_id = ? AND (expires_at <= ? OR revoked_at IS NOT NULL)')
+    .bind(userId, timestamp)
+    .run();
+}
+
+async function pruneActiveSessions(db, userId) {
+  const result = await db
+    .prepare(`
+      SELECT id
+      FROM login_sessions
+      WHERE user_id = ? AND revoked_at IS NULL AND expires_at > ?
+      ORDER BY last_seen_at DESC, created_at DESC
+    `)
+    .bind(userId, now())
+    .all();
+
+  const sessions = result.results || [];
+  if (sessions.length <= MAX_ACTIVE_SESSIONS_PER_USER) {
+    return;
+  }
+
+  const staleIds = sessions
+    .slice(MAX_ACTIVE_SESSIONS_PER_USER)
+    .map((session) => session.id);
+
+  await Promise.all(staleIds.map((id) => (
+    db.prepare('DELETE FROM login_sessions WHERE id = ? AND user_id = ?')
+      .bind(id, userId)
+      .run()
+  )));
 }

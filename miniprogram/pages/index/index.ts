@@ -3,7 +3,6 @@ import { TotpService } from '../../services/totpService'
 import { generateTotp } from '../../utils/totp'
 
 interface IndexData {
-  accounts: TotpAccount[]
   displayAccounts: TotpDisplayAccount[]
   query: string
   loading: boolean
@@ -11,10 +10,10 @@ interface IndexData {
 }
 
 let timer: number | undefined
+let accountStore: TotpAccount[] = []
 
 Page<IndexData, WechatMiniprogram.IAnyObject>({
   data: {
-    accounts: [],
     displayAccounts: [],
     query: '',
     loading: false,
@@ -42,8 +41,8 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
     this.setData({ loading: true })
     try {
       const accounts = await TotpService.list()
+      accountStore = accounts
       this.setData({
-        accounts,
         lastSyncText: `已同步 ${formatClock(new Date())}`,
       })
       this.refreshCodes()
@@ -72,7 +71,7 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
 
   refreshCodes() {
     const query = this.data.query.trim().toLowerCase()
-    const displayAccounts = this.data.accounts
+    const displayAccounts = accountStore
       .filter(account => {
         if (!query) return true
         return `${account.issuer} ${account.accountName}`.toLowerCase().includes(query)
@@ -81,7 +80,9 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
         try {
           const code = generateTotp(account)
           return {
-            ...account,
+            id: account.id,
+            issuer: account.issuer,
+            accountName: account.accountName,
             code: code.code,
             groupedCode: code.groupedCode,
             remaining: code.remaining,
@@ -90,7 +91,9 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
           }
         } catch (_error) {
           return {
-            ...account,
+            id: account.id,
+            issuer: account.issuer,
+            accountName: account.accountName,
             code: '------',
             groupedCode: '------',
             remaining: 0,
@@ -135,7 +138,7 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
 
   confirmDelete(event: WechatMiniprogram.TouchEvent) {
     const id = String(event.currentTarget.dataset.id || '')
-    const account = this.data.accounts.find(item => item.id === id)
+    const account = accountStore.find(item => item.id === id)
     if (!account) return
 
     wx.showModal({
@@ -153,8 +156,7 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
   async deleteAccount(id: string) {
     try {
       await TotpService.remove(id)
-      const accounts = this.data.accounts.filter(item => item.id !== id)
-      this.setData({ accounts })
+      accountStore = accountStore.filter(item => item.id !== id)
       this.refreshCodes()
       wx.showToast({ title: '已删除', icon: 'success' })
     } catch (error) {

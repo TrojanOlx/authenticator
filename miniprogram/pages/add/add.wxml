@@ -18,7 +18,8 @@
 
     <view class="field">
       <view class="label">Base32 密钥</view>
-      <input class="input mono" value="{{secret}}" placeholder="JBSWY3DPEHPK3PXP" bindinput="onSecretInput" />
+      <input class="input mono" placeholder="{{isEdit ? '留空表示不更换密钥' : 'JBSWY3DPEHPK3PXP'}}" bindinput="onSecretInput" />
+      <view class="field-hint neutral" wx:if="{{hasSecret}}">已读取新密钥，保存后会替换云端密钥。</view>
     </view>
 
     <view class="field">

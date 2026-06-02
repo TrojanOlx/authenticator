@@ -6,7 +6,7 @@ interface AddData {
   id: string
   issuer: string
   accountName: string
-  secret: string
+  hasSecret: boolean
   algorithm: TotpAlgorithm
   digits: 6 | 7 | 8
   period: 30 | 60
@@ -15,12 +15,14 @@ interface AddData {
   isEdit: boolean
 }
 
+let formSecret = ''
+
 Page<AddData, WechatMiniprogram.IAnyObject>({
   data: {
     id: '',
     issuer: '',
     accountName: '',
-    secret: '',
+    hasSecret: false,
     algorithm: 'SHA1',
     digits: 6,
     period: 30,
@@ -30,10 +32,15 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
   },
 
   onLoad(query: Record<string, string | undefined>) {
+    formSecret = ''
     const id = query.id || ''
     if (id) {
       void this.loadForEdit(id)
     }
+  },
+
+  onUnload() {
+    formSecret = ''
   },
 
   async loadForEdit(id: string) {
@@ -48,10 +55,10 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
         id: account.id,
         issuer: account.issuer,
         accountName: account.accountName,
-        secret: account.secret,
         algorithm: account.algorithm,
         digits: account.digits,
         period: account.period,
+        hasSecret: false,
         isEdit: true,
       })
       this.updatePreview()
@@ -70,13 +77,14 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
       success: result => {
         try {
           const parsed = parseOtpAuthUri(result.result)
+          formSecret = parsed.secret
           this.setData({
             issuer: parsed.issuer,
             accountName: parsed.accountName,
-            secret: parsed.secret,
             algorithm: parsed.algorithm,
             digits: parsed.digits,
             period: parsed.period,
+            hasSecret: true,
           })
           this.updatePreview()
         } catch (error) {
@@ -98,7 +106,8 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
   },
 
   onSecretInput(event: WechatMiniprogram.Input) {
-    this.setData({ secret: String(event.detail.value || '').replace(/\s+/g, '').toUpperCase() })
+    formSecret = String(event.detail.value || '').replace(/\s+/g, '').toUpperCase()
+    this.setData({ hasSecret: !!formSecret })
     this.updatePreview()
   },
 
@@ -122,7 +131,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
 
   updatePreview() {
     try {
-      if (!this.data.secret || !validateBase32Secret(this.data.secret)) {
+      if (!formSecret || !validateBase32Secret(formSecret)) {
         this.setData({ previewCode: '------' })
         return
       }
@@ -137,13 +146,13 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
   async saveAccount() {
     const issuer = this.data.issuer.trim()
     const accountName = this.data.accountName.trim()
-    const secret = this.data.secret.replace(/\s+/g, '').toUpperCase()
+    const secret = formSecret.replace(/\s+/g, '').toUpperCase()
 
-    if (!issuer || !accountName || !secret) {
-      wx.showToast({ title: '请补全服务、账号和密钥', icon: 'none' })
+    if (!issuer || !accountName || (!this.data.isEdit && !secret)) {
+      wx.showToast({ title: this.data.isEdit ? '请补全服务和账号' : '请补全服务、账号和密钥', icon: 'none' })
       return
     }
-    if (!validateBase32Secret(secret)) {
+    if (secret && !validateBase32Secret(secret)) {
       wx.showToast({ title: '密钥必须是 Base32 格式', icon: 'none' })
       return
     }
@@ -177,7 +186,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
       id: this.data.id || undefined,
       issuer: this.data.issuer,
       accountName: this.data.accountName,
-      secret: this.data.secret,
+      secret: formSecret,
       algorithm: this.data.algorithm,
       digits: this.data.digits,
       period: this.data.period,
@@ -189,7 +198,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
       id,
       issuer: this.data.issuer || 'Preview',
       accountName: this.data.accountName || 'Account',
-      secret: this.data.secret,
+      secret: formSecret,
       algorithm: this.data.algorithm,
       digits: this.data.digits,
       period: this.data.period,

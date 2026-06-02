@@ -93,6 +93,10 @@
   line-height: 1.5;
 }
 
+.field-hint.neutral {
+  color: #0369a1;
+}
+
 .segment {
   flex: 1;
   min-height: 76rpx;
