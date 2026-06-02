@@ -1,0 +1,63 @@
+.settings-page {
+  padding-top: 32rpx;
+}
+
+.status-card,
+.info-card {
+  border: 1rpx solid #e2e8f0;
+  border-radius: 18rpx;
+  background: #ffffff;
+}
+
+.status-card {
+  padding: 32rpx;
+}
+
+.status-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.status-title,
+.info-title {
+  color: #0f172a;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.status-copy,
+.info-copy {
+  margin-top: 10rpx;
+  color: #64748b;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.status-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.status-dot.online {
+  background: #22c55e;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin: 24rpx 0;
+}
+
+.row-button {
+  width: 100%;
+}
+
+.info-card {
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}

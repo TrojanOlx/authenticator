@@ -1,0 +1,26 @@
+<view class="page-shell settings-page">
+  <view class="status-card">
+    <view class="status-main">
+      <view>
+        <view class="status-title">云端同步</view>
+        <view class="status-copy">{{loggedIn ? '已通过微信登录同步数据' : '未登录或登录已过期'}}</view>
+      </view>
+      <view class="status-dot {{loggedIn ? 'online' : ''}}"></view>
+    </view>
+  </view>
+
+  <view class="section">
+    <button class="secondary-button row-button" bindtap="relogin">重新登录</button>
+    <button class="secondary-button row-button danger-text" bindtap="clearSession">清除本地登录态</button>
+  </view>
+
+  <view class="info-card">
+    <view class="info-title">数据安全</view>
+    <view class="info-copy">验证码密钥加密保存在 Cloudflare D1 中。小程序只在当前会话内临时使用密钥生成验证码，不写入本地缓存。</view>
+  </view>
+
+  <view class="info-card">
+    <view class="info-title">发布前配置</view>
+    <view class="info-copy">需要配置 Worker 域名、D1 数据库、微信 AppID 和 AppSecret，并在微信公众平台添加 request 合法域名。</view>
+  </view>
+</view>

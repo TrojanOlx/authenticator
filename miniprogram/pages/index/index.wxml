@@ -1,27 +1,56 @@
-<!--index.wxml-->
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    <view class="userinfo">
-      <block wx:if="{{canIUseNicknameComp && !hasUserInfo}}">
-        <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-          <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
-        </button>
-        <view class="nickname-wrapper">
-          <text class="nickname-label">昵称</text>
-          <input type="nickname" class="nickname-input" placeholder="请输入昵称" bind:change="onInputChange" />
-        </view>
-      </block>
-      <block wx:elif="{{!hasUserInfo}}">
-        <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
-        <view wx:else> 请使用2.10.4及以上版本基础库 </view>
-      </block>
-      <block wx:else>
-        <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
-        <text class="userinfo-nickname">{{userInfo.nickName}}</text>
-      </block>
+<view class="page-shell index-page">
+  <view class="topbar">
+    <view>
+      <view class="eyebrow">TOTP Vault</view>
+      <view class="title">二次验证码</view>
     </view>
-    <view class="usermotto">
-      <text class="user-motto">{{motto}}</text>
+    <button class="settings-button" bindtap="goSettings" aria-label="设置">设置</button>
+  </view>
+
+  <view class="search-row">
+    <input class="search-input" value="{{query}}" placeholder="搜索服务或账号" bindinput="onSearchInput" />
+    <button class="scan-button" bindtap="goAdd">添加</button>
+  </view>
+
+  <view class="sync-line" wx:if="{{lastSyncText}}">{{lastSyncText}}</view>
+
+  <view wx:if="{{loading && displayAccounts.length === 0}}" class="empty-card">
+    <view class="empty-title">正在同步</view>
+    <view class="empty-copy">请稍候，正在从云端读取你的验证码数据。</view>
+  </view>
+
+  <view wx:elif="{{displayAccounts.length === 0}}" class="empty-card">
+    <view class="empty-title">还没有验证码</view>
+    <view class="empty-copy">扫码或手动输入密钥后，就可以在这里查看动态验证码。</view>
+    <button class="primary-button empty-action" bindtap="goAdd">扫码添加</button>
+  </view>
+
+  <view wx:else class="account-list">
+    <view
+      wx:for="{{displayAccounts}}"
+      wx:key="id"
+      class="account-card {{item.expiring ? 'is-expiring' : ''}}"
+    >
+      <view class="account-main">
+        <view class="account-meta">
+          <view class="issuer">{{item.issuer}}</view>
+          <view class="account-name">{{item.accountName}}</view>
+        </view>
+        <view class="timer-pill">{{item.remaining}}s</view>
+      </view>
+
+      <view class="code-row">
+        <button class="code-button" data-code="{{item.code}}" bindtap="copyCode">{{item.groupedCode}}</button>
+        <view class="progress-track">
+          <view class="progress-fill" style="width: {{item.progress}}%;"></view>
+        </view>
+      </view>
+
+      <view class="card-actions">
+        <button class="action-button" data-code="{{item.code}}" bindtap="copyCode">复制</button>
+        <button class="action-button" data-id="{{item.id}}" bindtap="editAccount">编辑</button>
+        <button class="action-button danger-text" data-id="{{item.id}}" bindtap="confirmDelete">删除</button>
+      </view>
     </view>
   </view>
-</scroll-view>
+</view>

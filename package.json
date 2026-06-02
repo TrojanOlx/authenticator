@@ -1,15 +1,21 @@
 {
-  "name": "miniprogram-ts-quickstart",
+  "name": "authenticator-miniprogram",
   "version": "1.0.0",
-  "description": "",
+  "description": "个人和朋友使用的微信小程序 TOTP 二次验证码工具。",
   "scripts": {
+    "typecheck": "tsc --noEmit",
+    "worker:login": "npx --yes wrangler login",
+    "worker:whoami": "npx --yes wrangler whoami",
+    "worker:dry-run": "npx --yes wrangler deploy --dry-run --config cloudflareWorkes/wrangler.toml",
+    "worker:deploy": "npx --yes wrangler deploy --config cloudflareWorkes/wrangler.toml"
   },
   "keywords": [],
   "author": "",
-  "license": "",
+  "license": "ISC",
   "dependencies": {
   },
   "devDependencies": {
-    "miniprogram-api-typings": "^2.8.3-1"
+    "miniprogram-api-typings": "^2.8.3-1",
+    "typescript": "^5.8.3"
   }
 }

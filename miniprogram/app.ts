@@ -1,18 +1,27 @@
-// app.ts
 App<IAppOption>({
   globalData: {},
   onLaunch() {
-    // 展示本地存储能力
-    const logs = wx.getStorageSync('logs') || []
-    logs.unshift(Date.now())
-    wx.setStorageSync('logs', logs)
-
-    // 登录
-    wx.login({
-      success: res => {
-        console.log(res.code)
-        // 发送 res.code 到后台换取 openId, sessionKey, unionId
-      },
-    })
+    checkForAppUpdate()
   },
 })
+
+function checkForAppUpdate() {
+  if (!wx.canIUse || !wx.canIUse('getUpdateManager')) {
+    return
+  }
+
+  const updateManager = wx.getUpdateManager()
+  updateManager.onUpdateReady(() => {
+    wx.showModal({
+      title: '发现新版本',
+      content: '新版本已准备好，是否重启更新？',
+      confirmText: '重启更新',
+      cancelText: '稍后',
+      success: res => {
+        if (res.confirm) {
+          updateManager.applyUpdate()
+        }
+      },
+    })
+  })
+}

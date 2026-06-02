@@ -1,0 +1,51 @@
+<view class="page-shell add-page">
+  <view class="intro-card">
+    <view class="intro-title">{{isEdit ? '编辑验证码' : '添加验证码'}}</view>
+    <view class="preview-code">{{previewCode}}</view>
+    <button class="secondary-button scan-action" bindtap="scanQrCode">扫描二维码</button>
+  </view>
+
+  <view class="form-card">
+    <view class="field">
+      <view class="label">服务名称</view>
+      <input class="input" value="{{issuer}}" placeholder="例如 GitHub" bindinput="onIssuerInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">账号</view>
+      <input class="input" value="{{accountName}}" placeholder="邮箱或用户名" bindinput="onAccountInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">Base32 密钥</view>
+      <input class="input mono" value="{{secret}}" placeholder="JBSWY3DPEHPK3PXP" bindinput="onSecretInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">算法</view>
+      <view class="static-value {{algorithm !== 'SHA1' ? 'unsupported' : ''}}">{{algorithm}}</view>
+      <view class="field-hint" wx:if="{{algorithm !== 'SHA1'}}">V1 暂不支持该算法，请使用 SHA1 密钥。</view>
+    </view>
+
+    <view class="field split">
+      <view class="split-item">
+        <view class="label">位数</view>
+        <view class="segmented compact">
+          <button class="segment {{digits === 6 ? 'active' : ''}}" data-value="6" bindtap="chooseDigits">6</button>
+          <button class="segment {{digits === 8 ? 'active' : ''}}" data-value="8" bindtap="chooseDigits">8</button>
+        </view>
+      </view>
+      <view class="split-item">
+        <view class="label">周期</view>
+        <view class="segmented compact">
+          <button class="segment {{period === 30 ? 'active' : ''}}" data-value="30" bindtap="choosePeriod">30s</button>
+          <button class="segment {{period === 60 ? 'active' : ''}}" data-value="60" bindtap="choosePeriod">60s</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <button class="primary-button save-button" loading="{{saving}}" disabled="{{saving}}" bindtap="saveAccount">
+    {{saving ? '保存中' : '保存'}}
+  </button>
+</view>

@@ -1,0 +1,1 @@
+export const API_BASE_URL = 'https://REPLACE_WITH_WORKER_DOMAIN'
