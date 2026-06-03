@@ -31,6 +31,6 @@ export interface TotpDisplayAccount {
   code: string
   groupedCode: string
   remaining: number
-  progress: number
+  dotDegrees: number
   expiring: boolean
 }

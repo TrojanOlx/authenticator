@@ -171,21 +171,79 @@
   word-break: break-all;
 }
 
-.timer-pill {
+.countdown-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  min-width: 72rpx;
-  padding: 12rpx 16rpx;
-  border-radius: 999rpx;
+  width: 82rpx;
+  height: 82rpx;
+  border: 6rpx solid #bae6fd;
+  border-radius: 50%;
   background: #f0f9ff;
+}
+
+.countdown-hand {
+  position: absolute;
+  inset: -6rpx;
+  border-radius: 50%;
+  transform-origin: center center;
+  transition: transform 950ms linear;
+}
+
+.countdown-dot {
+  position: absolute;
+  left: 50%;
+  top: -1rpx;
+  width: 14rpx;
+  height: 14rpx;
+  margin-left: -7rpx;
+  border: 4rpx solid #ffffff;
+  border-radius: 50%;
+  background: #0369a1;
+  box-sizing: border-box;
+}
+
+.countdown-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.countdown-number {
   color: #0369a1;
   font-size: 24rpx;
   font-weight: 800;
-  text-align: center;
+  line-height: 1;
 }
 
-.is-expiring .timer-pill {
+.countdown-unit {
+  margin-top: 3rpx;
+  color: #64748b;
+  font-size: 16rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.is-expiring .countdown-ring {
+  border-color: #fed7aa;
   background: #fff7ed;
-  color: #c2410c;
+}
+
+.is-expiring .countdown-number {
+  color: #f97316;
+}
+
+.is-expiring .countdown-dot {
+  background: #f97316;
 }
 
 .code-row {
@@ -203,25 +261,6 @@
   font-weight: 800;
   letter-spacing: 0;
   text-align: left;
-}
-
-.progress-track {
-  overflow: hidden;
-  height: 8rpx;
-  margin-top: 10rpx;
-  border-radius: 999rpx;
-  background: #e2e8f0;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 999rpx;
-  background: #22c55e;
-  transition: width 180ms linear;
-}
-
-.is-expiring .progress-fill {
-  background: #f97316;
 }
 
 .card-actions {

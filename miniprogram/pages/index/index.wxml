@@ -39,14 +39,19 @@
           <view class="issuer">{{item.issuer}}</view>
           <view class="account-name">{{item.accountName}}</view>
         </view>
-        <view class="timer-pill">{{item.remaining}}s</view>
+        <view class="countdown-ring {{item.expiring ? 'is-expiring' : ''}}">
+          <view class="countdown-hand" style="transform: rotate({{item.dotDegrees}}deg);">
+            <view class="countdown-dot"></view>
+          </view>
+          <view class="countdown-inner">
+            <view class="countdown-number">{{item.remaining}}</view>
+            <view class="countdown-unit">秒</view>
+          </view>
+        </view>
       </view>
 
       <view class="code-row">
         <button class="code-button" data-code="{{item.code}}" bindtap="copyCode">{{item.groupedCode}}</button>
-        <view class="progress-track">
-          <view class="progress-fill" style="width: {{item.progress}}%;"></view>
-        </view>
       </view>
 
       <view class="card-actions">

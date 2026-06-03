@@ -86,7 +86,7 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
             code: code.code,
             groupedCode: code.groupedCode,
             remaining: code.remaining,
-            progress: code.progress,
+            dotDegrees: getCountdownDegrees(account.period, code.remaining),
             expiring: code.remaining <= 5,
           }
         } catch (_error) {
@@ -97,7 +97,7 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
             code: '------',
             groupedCode: '------',
             remaining: 0,
-            progress: 0,
+            dotDegrees: 0,
             expiring: true,
           }
         }
@@ -174,4 +174,8 @@ function formatClock(date: Date): string {
 
 function pad(value: number): string {
   return value < 10 ? `0${value}` : `${value}`
+}
+
+function getCountdownDegrees(period: number, remaining: number): number {
+  return Math.round(((period - remaining) / period) * 360)
 }
