@@ -1,25 +1,20 @@
 <view class="page-shell index-page">
-  <view class="hero-panel">
-    <view class="hero-topline">
-      <view class="brand-lockup">
-        <view class="brand-mark">
-          <view class="brand-ring"></view>
-          <view class="brand-core"></view>
-        </view>
-        <view class="eyebrow">TOTP SYNC</view>
-      </view>
-      <button class="settings-button" bindtap="goSettings">设置</button>
+  <view class="topbar">
+    <view class="title-block">
+      <view class="eyebrow">TOTP Vault</view>
+      <view class="title">身份动态口令</view>
     </view>
-    <view class="title">身份动态口令</view>
-    <view class="hero-footer">
-      <view class="hero-status">{{lastSyncText || '云端同步就绪'}}</view>
-      <button class="hero-add" bindtap="goAdd">添加</button>
-    </view>
+    <button class="settings-button" bindtap="goSettings">设置</button>
   </view>
 
-  <view class="search-row">
-    <input class="search-input" value="{{query}}" placeholder="搜索服务或账号" bindinput="onSearchInput" />
+  <view class="toolbar">
+    <view class="search-wrap">
+      <input class="search-input" value="{{query}}" placeholder="搜索服务或账号" bindinput="onSearchInput" />
+    </view>
+    <button class="add-button" bindtap="goAdd">添加</button>
   </view>
+
+  <view class="sync-line" wx:if="{{lastSyncText}}">{{lastSyncText}}</view>
 
   <view wx:if="{{loading && displayAccounts.length === 0}}" class="empty-card">
     <view class="empty-title">正在同步</view>
@@ -32,8 +27,8 @@
       <view class="empty-mark-core"></view>
     </view>
     <view class="empty-title">还没有动态口令</view>
-    <view class="empty-copy">扫码或手动输入密钥后，在这里查看 30 秒动态码。</view>
-    <button class="primary-button empty-action" bindtap="goAdd">添加第一个口令</button>
+    <view class="empty-copy">扫码或手动输入密钥后，就可以在这里查看动态验证码。</view>
+    <button class="primary-button empty-action" bindtap="goAdd">扫码添加</button>
   </view>
 
   <view wx:else class="account-list">

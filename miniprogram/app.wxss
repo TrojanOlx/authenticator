@@ -29,7 +29,7 @@ button::after {
   justify-content: center;
   min-height: 88rpx;
   border-radius: 16rpx;
-  background: #0b1220;
+  background: #0369a1;
   color: #ffffff;
   font-size: 30rpx;
   font-weight: 600;

@@ -98,8 +98,13 @@
 }
 
 .segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
+  box-sizing: border-box;
   min-height: 76rpx;
+  padding: 0 12rpx;
   border-radius: 14rpx;
   background: #f1f5f9;
   color: #475569;

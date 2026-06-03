@@ -7,7 +7,7 @@
   "window": {
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "身份动态口令",
-    "navigationBarBackgroundColor": "#0B1220"
+    "navigationBarBackgroundColor": "#0369A1"
   },
   "style": "v2",
   "componentFramework": "glass-easel",

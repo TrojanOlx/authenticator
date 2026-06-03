@@ -1,129 +1,104 @@
 .index-page {
-  padding-top: 28rpx;
+  padding-top: 32rpx;
 }
 
-.hero-panel {
-  padding: 28rpx;
-  border-radius: 24rpx;
-  background: #0b1220;
-  color: #f8fafc;
-}
-
-.hero-topline {
+.topbar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 20rpx;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
 }
 
-.brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 14rpx;
+.title-block {
   min-width: 0;
-}
-
-.brand-mark {
-  position: relative;
-  width: 48rpx;
-  height: 48rpx;
-  border-radius: 16rpx;
-  background: rgba(34, 211, 238, 0.12);
-}
-
-.brand-ring,
-.brand-core {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.brand-ring {
-  width: 28rpx;
-  height: 28rpx;
-  border: 4rpx solid #38bdf8;
-  border-radius: 50%;
-  opacity: 0.92;
-}
-
-.brand-core {
-  width: 10rpx;
-  height: 10rpx;
-  border-radius: 50%;
-  background: #22d3ee;
+  flex: 1;
 }
 
 .eyebrow {
-  color: #93c5fd;
-  font-size: 22rpx;
+  margin-bottom: 8rpx;
+  color: #0369a1;
+  font-size: 24rpx;
   font-weight: 700;
+  letter-spacing: 0;
+}
+
+.title {
+  color: #0f172a;
+  font-size: 44rpx;
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: 0;
 }
 
 .settings-button {
-  min-width: 92rpx;
-  min-height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 96rpx;
+  height: 64rpx;
+  padding: 0 22rpx;
+  margin-top: 8rpx;
   border-radius: 14rpx;
-  background: rgba(248, 250, 252, 0.1);
-  color: #e2e8f0;
-  font-size: 24rpx;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 26rpx;
   font-weight: 700;
 }
 
-.title {
-  margin-top: 22rpx;
-  color: #ffffff;
-  font-size: 42rpx;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
-.hero-footer {
+.toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20rpx;
-  margin-top: 22rpx;
+  gap: 16rpx;
+  margin-bottom: 10rpx;
 }
 
-.hero-status {
+.search-wrap {
   min-width: 0;
-  color: #cbd5e1;
-  font-size: 24rpx;
-}
-
-.hero-add {
-  min-width: 112rpx;
-  min-height: 64rpx;
-  border-radius: 14rpx;
-  background: #22d3ee;
-  color: #0b1220;
-  font-size: 26rpx;
-  font-weight: 800;
-}
-
-.search-row {
-  margin: 24rpx 0 8rpx;
+  flex: 1;
 }
 
 .search-input {
   width: 100%;
   height: 84rpx;
   box-sizing: border-box;
-  padding: 0 28rpx;
+  padding: 0 24rpx;
   border: 1rpx solid #dbe4ee;
-  border-radius: 18rpx;
+  border-radius: 16rpx;
   background: #ffffff;
   color: #0f172a;
   font-size: 28rpx;
 }
 
+.add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 116rpx;
+  height: 84rpx;
+  padding: 0 26rpx;
+  border-radius: 16rpx;
+  background: #0369a1;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.sync-line {
+  margin: 12rpx 0 22rpx;
+  color: #64748b;
+  font-size: 24rpx;
+}
+
 .empty-card {
-  margin-top: 28rpx;
+  margin-top: 34rpx;
   padding: 44rpx 36rpx;
   border: 1rpx solid #e2e8f0;
-  border-radius: 22rpx;
+  border-radius: 20rpx;
   background: #ffffff;
   text-align: center;
 }
@@ -134,7 +109,7 @@
   height: 84rpx;
   margin: 0 auto 24rpx;
   border-radius: 24rpx;
-  background: #f1f5f9;
+  background: #f0f9ff;
 }
 
 .empty-mark-ring,
@@ -148,7 +123,7 @@
 .empty-mark-ring {
   width: 44rpx;
   height: 44rpx;
-  border: 5rpx solid #38bdf8;
+  border: 5rpx solid #0ea5e9;
   border-radius: 50%;
 }
 
@@ -156,7 +131,7 @@
   width: 16rpx;
   height: 16rpx;
   border-radius: 50%;
-  background: #0f172a;
+  background: #0369a1;
 }
 
 .empty-title {
@@ -173,7 +148,7 @@
 }
 
 .empty-action {
-  width: 320rpx;
+  width: 300rpx;
   margin: 32rpx auto 0;
 }
 
@@ -181,13 +156,13 @@
   display: flex;
   flex-direction: column;
   gap: 18rpx;
-  padding-top: 20rpx;
+  padding-top: 18rpx;
 }
 
 .account-card {
   padding: 26rpx;
   border: 1rpx solid #e2e8f0;
-  border-radius: 20rpx;
+  border-radius: 18rpx;
   background: #ffffff;
 }
 
@@ -200,6 +175,11 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20rpx;
+}
+
+.account-meta {
+  min-width: 0;
+  flex: 1;
 }
 
 .issuer {
@@ -216,11 +196,12 @@
 }
 
 .timer-pill {
+  flex: none;
   min-width: 72rpx;
   padding: 12rpx 16rpx;
   border-radius: 999rpx;
-  background: #ecfeff;
-  color: #0e7490;
+  background: #f0f9ff;
+  color: #0369a1;
   font-size: 24rpx;
   font-weight: 800;
   text-align: center;
@@ -236,7 +217,11 @@
 }
 
 .code-button {
-  min-height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 90rpx;
+  padding: 0;
   color: #0f172a;
   font-size: 58rpx;
   font-weight: 800;
@@ -255,7 +240,7 @@
 .progress-fill {
   height: 100%;
   border-radius: 999rpx;
-  background: #22d3ee;
+  background: #22c55e;
   transition: width 180ms linear;
 }
 
@@ -270,8 +255,13 @@
 }
 
 .action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
+  box-sizing: border-box;
   min-height: 72rpx;
+  padding: 0 12rpx;
   border-radius: 14rpx;
   background: #f8fafc;
   color: #334155;
