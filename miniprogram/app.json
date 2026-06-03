@@ -17,11 +17,15 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页"
+        "text": "首页",
+        "iconPath": "assets/tabbar/home-default.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
       },
       {
         "pagePath": "pages/settings/settings",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/tabbar/me-default.png",
+        "selectedIconPath": "assets/tabbar/me-active.png"
       }
     ]
   },
