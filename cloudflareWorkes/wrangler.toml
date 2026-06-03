@@ -11,7 +11,7 @@ custom_domain = true
 [[d1_databases]]
 binding = "DB"
 database_name = "authenticator"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "c9493de0-7658-4571-b6fe-712a80bbe0bf"
 
 [observability]
 enabled = true
