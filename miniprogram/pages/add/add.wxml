@@ -24,25 +24,22 @@
     </view>
 
     <view class="field">
-      <view class="label">算法</view>
-      <view class="static-value {{algorithm !== 'SHA1' ? 'unsupported' : ''}}">{{algorithm}}</view>
+      <view class="label">参数</view>
+      <view class="param-list">
+        <view class="param-row {{algorithm !== 'SHA1' ? 'unsupported' : ''}}">
+          <view class="param-label">算法</view>
+          <view class="param-value">{{algorithm}}</view>
+        </view>
+        <view class="param-row">
+          <view class="param-label">位数</view>
+          <view class="param-value">{{digits}} 位</view>
+        </view>
+        <view class="param-row">
+          <view class="param-label">周期</view>
+          <view class="param-value">{{period}} 秒</view>
+        </view>
+      </view>
       <view class="field-hint" wx:if="{{algorithm !== 'SHA1'}}">V1 暂不支持该算法，请使用 SHA1 密钥。</view>
-    </view>
-
-    <view class="field">
-      <view class="label">位数</view>
-      <view class="segmented">
-        <button class="segment {{digits === 6 ? 'active' : ''}}" data-value="6" bindtap="chooseDigits">6</button>
-        <button class="segment {{digits === 8 ? 'active' : ''}}" data-value="8" bindtap="chooseDigits">8</button>
-      </view>
-    </view>
-
-    <view class="field">
-      <view class="label">周期</view>
-      <view class="segmented">
-        <button class="segment {{period === 30 ? 'active' : ''}}" data-value="30" bindtap="choosePeriod">30s</button>
-        <button class="segment {{period === 60 ? 'active' : ''}}" data-value="60" bindtap="choosePeriod">60s</button>
-      </view>
     </view>
   </view>
 

@@ -139,24 +139,6 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
     }
   },
 
-  chooseAlgorithm(event: WechatMiniprogram.TouchEvent) {
-    const value = String(event.currentTarget.dataset.value || 'SHA1') as TotpAlgorithm
-    this.setData({ algorithm: value })
-    this.updatePreview()
-  },
-
-  chooseDigits(event: WechatMiniprogram.TouchEvent) {
-    const digits = Number(event.currentTarget.dataset.value || 6) as 6 | 7 | 8
-    this.setData({ digits })
-    this.updatePreview()
-  },
-
-  choosePeriod(event: WechatMiniprogram.TouchEvent) {
-    const period = Number(event.currentTarget.dataset.value || 30) as 30 | 60
-    this.setData({ period })
-    this.updatePreview()
-  },
-
   updatePreview() {
     try {
       const previewSecret = formSecret || existingSecret
