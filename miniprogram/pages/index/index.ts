@@ -116,7 +116,7 @@ Page<IndexData, WechatMiniprogram.IAnyObject>({
   },
 
   goSettings() {
-    wx.navigateTo({ url: '/pages/settings/settings' })
+    wx.switchTab({ url: '/pages/settings/settings' })
   },
 
   copyCode(event: WechatMiniprogram.TouchEvent) {

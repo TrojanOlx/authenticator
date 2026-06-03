@@ -4,7 +4,6 @@
       <view class="eyebrow">TOTP Vault</view>
       <view class="title">身份动态口令</view>
     </view>
-    <button class="settings-button" bindtap="goSettings">设置</button>
   </view>
 
   <view class="toolbar">

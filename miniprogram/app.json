@@ -9,6 +9,22 @@
     "navigationBarTitleText": "身份动态口令",
     "navigationBarBackgroundColor": "#0369A1"
   },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#0369A1",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "我的"
+      }
+    ]
+  },
   "style": "v2",
   "componentFramework": "glass-easel",
   "lazyCodeLoading": "requiredComponents"
