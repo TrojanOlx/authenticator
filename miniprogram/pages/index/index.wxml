@@ -39,15 +39,15 @@
           <view class="issuer">{{item.issuer}}</view>
           <view class="account-name">{{item.accountName}}</view>
         </view>
-        <button class="detail-button" data-id="{{item.id}}" bindtap="goDetail">详情</button>
+        <view class="detail-button" data-id="{{item.id}}" hover-class="detail-button-hover" bindtap="goDetail">详情</view>
       </view>
 
       <view class="code-row">
-        <button class="code-button" data-code="{{item.code}}" bindtap="copyCode">{{item.groupedCode}}</button>
-        <button class="copy-icon-button" data-code="{{item.code}}" bindtap="copyCode" aria-label="复制验证码">
+        <view class="code-text" data-code="{{item.code}}" hover-class="code-text-hover" bindtap="copyCode">{{item.groupedCode}}</view>
+        <view class="copy-icon-button" data-code="{{item.code}}" hover-class="copy-icon-button-hover" bindtap="copyCode">
           <view class="copy-icon-back"></view>
           <view class="copy-icon-front"></view>
-        </button>
+        </view>
         <view class="countdown-ring {{item.expiring ? 'is-expiring' : ''}}">
           <view class="countdown-hand" style="transform: rotate({{item.dotDegrees}}deg);">
             <view class="countdown-dot"></view>
