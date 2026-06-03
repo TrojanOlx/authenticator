@@ -19,6 +19,8 @@ interface DetailData {
 
 let detailTimer: number | undefined
 let currentAccount: TotpAccount | null = null
+let detailRotationOffset = 0
+let lastDetailAngle = 0
 
 Page<DetailData, WechatMiniprogram.IAnyObject>({
   data: {
@@ -52,6 +54,7 @@ Page<DetailData, WechatMiniprogram.IAnyObject>({
   onUnload() {
     this.stopTicker()
     currentAccount = null
+    resetDetailRotation()
   },
 
   async loadAccount() {
@@ -106,21 +109,34 @@ Page<DetailData, WechatMiniprogram.IAnyObject>({
 
     try {
       const code = generateTotp(currentAccount)
-      this.setData({
+      this.patchCodeData({
         code: code.code,
         groupedCode: code.groupedCode,
         remaining: code.remaining,
-        dotDegrees: getCountdownDegrees(currentAccount.period, code.remaining),
+        dotDegrees: getContinuousDetailDegrees(currentAccount.period, code.remaining),
         expiring: code.remaining <= 5,
       })
     } catch (_error) {
-      this.setData({
+      resetDetailRotation()
+      this.patchCodeData({
         code: '',
         groupedCode: '------',
         remaining: 0,
         dotDegrees: 0,
         expiring: true,
       })
+    }
+  },
+
+  patchCodeData(next: Pick<DetailData, 'code' | 'groupedCode' | 'remaining' | 'dotDegrees' | 'expiring'>) {
+    const patch: Partial<DetailData> = {}
+    if (next.code !== this.data.code) patch.code = next.code
+    if (next.groupedCode !== this.data.groupedCode) patch.groupedCode = next.groupedCode
+    if (next.remaining !== this.data.remaining) patch.remaining = next.remaining
+    if (next.dotDegrees !== this.data.dotDegrees) patch.dotDegrees = next.dotDegrees
+    if (next.expiring !== this.data.expiring) patch.expiring = next.expiring
+    if (Object.keys(patch).length > 0) {
+      this.setData(patch)
     }
   },
 
@@ -169,6 +185,16 @@ Page<DetailData, WechatMiniprogram.IAnyObject>({
   },
 })
 
-function getCountdownDegrees(period: number, remaining: number): number {
-  return Math.round(((period - remaining) / period) * 360)
+function resetDetailRotation() {
+  detailRotationOffset = 0
+  lastDetailAngle = 0
+}
+
+function getContinuousDetailDegrees(period: number, remaining: number): number {
+  const angle = Math.round(((period - remaining) / period) * 360)
+  if (lastDetailAngle - angle > 180) {
+    detailRotationOffset += 360
+  }
+  lastDetailAngle = angle
+  return detailRotationOffset + angle
 }

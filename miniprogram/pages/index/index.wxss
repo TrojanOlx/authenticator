@@ -178,17 +178,35 @@
   background: #e0f2fe;
 }
 
+.meta-line {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  white-space: nowrap;
+}
+
 .issuer {
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #0f172a;
   font-size: 32rpx;
   font-weight: 800;
 }
 
+.meta-separator {
+  flex: none;
+  margin: 0 10rpx;
+  color: #94a3b8;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
 .account-name {
-  margin-top: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #64748b;
   font-size: 26rpx;
-  word-break: break-all;
+  font-weight: 700;
 }
 
 .countdown-ring {

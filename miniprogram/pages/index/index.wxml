@@ -36,8 +36,11 @@
     >
       <view class="account-main">
         <view class="account-meta">
-          <view class="issuer">{{item.issuer}}</view>
-          <view class="account-name">{{item.accountName}}</view>
+          <view class="meta-line">
+            <text class="issuer">{{item.issuer}}</text>
+            <text class="meta-separator">·</text>
+            <text class="account-name">{{item.accountName}}</text>
+          </view>
         </view>
         <view class="detail-button" data-id="{{item.id}}" hover-class="detail-button-hover" bindtap="goDetail">详情</view>
       </view>

@@ -2,8 +2,11 @@
   <view class="detail-card {{expiring ? 'is-expiring' : ''}}">
     <view class="detail-head">
       <view class="detail-meta">
-        <view class="issuer">{{issuer}}</view>
-        <view class="account-name">{{accountName}}</view>
+        <view class="meta-line">
+          <text class="issuer">{{issuer}}</text>
+          <text class="meta-separator">·</text>
+          <text class="account-name">{{accountName}}</text>
+        </view>
       </view>
       <view class="countdown-ring {{expiring ? 'is-expiring' : ''}}">
         <view class="countdown-hand" style="transform: rotate({{dotDegrees}}deg);">
@@ -17,11 +20,11 @@
     </view>
 
     <view class="code-row">
-      <button class="code-button" bindtap="copyCode">{{groupedCode}}</button>
-      <button class="copy-icon-button" bindtap="copyCode" aria-label="复制验证码">
+      <view class="code-text" hover-class="code-text-hover" bindtap="copyCode">{{groupedCode}}</view>
+      <view class="copy-icon-button" hover-class="copy-icon-button-hover" bindtap="copyCode">
         <view class="copy-icon-back"></view>
         <view class="copy-icon-front"></view>
-      </button>
+      </view>
     </view>
   </view>
 
