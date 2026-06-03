@@ -21,6 +21,8 @@ interface AddData {
 let formSecret = ''
 let existingSecret = ''
 let previewTimer: number | undefined
+let previewRotationOffset = 0
+let lastPreviewAngle = 0
 
 Page<AddData, WechatMiniprogram.IAnyObject>({
   data: {
@@ -42,6 +44,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
   onLoad(query: Record<string, string | undefined>) {
     formSecret = ''
     existingSecret = ''
+    resetPreviewRotation()
     const id = query.id || ''
     if (id) {
       void this.loadForEdit(id)
@@ -60,6 +63,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
     this.stopPreviewTicker()
     formSecret = ''
     existingSecret = ''
+    resetPreviewRotation()
   },
 
   async loadForEdit(id: string) {
@@ -99,6 +103,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
           const parsed = parseOtpAuthUri(result.result)
           formSecret = parsed.secret
           existingSecret = ''
+          resetPreviewRotation()
           this.setData({
             issuer: parsed.issuer,
             accountName: parsed.accountName,
@@ -128,6 +133,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
 
   onSecretInput(event: WechatMiniprogram.Input) {
     formSecret = String(event.detail.value || '').replace(/\s+/g, '').toUpperCase()
+    resetPreviewRotation()
     this.setData({ hasSecret: !!formSecret })
     this.updatePreview()
   },
@@ -149,7 +155,8 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
     try {
       const previewSecret = formSecret || existingSecret
       if (!previewSecret || !validateBase32Secret(previewSecret)) {
-        this.setData({
+        resetPreviewRotation()
+        this.patchPreviewData({
           previewCode: '------',
           previewRemaining: 0,
           previewDotDegrees: 0,
@@ -159,19 +166,31 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
       }
       const account = this.buildFormAccount('preview')
       const preview = generateTotp(account)
-      this.setData({
+      this.patchPreviewData({
         previewCode: preview.groupedCode,
         previewRemaining: preview.remaining,
-        previewDotDegrees: Math.round(((account.period - preview.remaining) / account.period) * 360),
+        previewDotDegrees: getContinuousPreviewDegrees(account.period, preview.remaining),
         previewExpiring: preview.remaining <= 5,
       })
     } catch (_error) {
-      this.setData({
+      resetPreviewRotation()
+      this.patchPreviewData({
         previewCode: '------',
         previewRemaining: 0,
         previewDotDegrees: 0,
         previewExpiring: false,
       })
+    }
+  },
+
+  patchPreviewData(next: Pick<AddData, 'previewCode' | 'previewRemaining' | 'previewDotDegrees' | 'previewExpiring'>) {
+    const patch: Partial<AddData> = {}
+    if (next.previewCode !== this.data.previewCode) patch.previewCode = next.previewCode
+    if (next.previewRemaining !== this.data.previewRemaining) patch.previewRemaining = next.previewRemaining
+    if (next.previewDotDegrees !== this.data.previewDotDegrees) patch.previewDotDegrees = next.previewDotDegrees
+    if (next.previewExpiring !== this.data.previewExpiring) patch.previewExpiring = next.previewExpiring
+    if (Object.keys(patch).length > 0) {
+      this.setData(patch)
     }
   },
 
@@ -238,3 +257,17 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
     }
   },
 })
+
+function resetPreviewRotation() {
+  previewRotationOffset = 0
+  lastPreviewAngle = 0
+}
+
+function getContinuousPreviewDegrees(period: number, remaining: number): number {
+  const angle = Math.round(((period - remaining) / period) * 360)
+  if (lastPreviewAngle - angle > 180) {
+    previewRotationOffset += 360
+  }
+  lastPreviewAngle = angle
+  return previewRotationOffset + angle
+}
