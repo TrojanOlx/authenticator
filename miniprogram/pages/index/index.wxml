@@ -39,6 +39,15 @@
           <view class="issuer">{{item.issuer}}</view>
           <view class="account-name">{{item.accountName}}</view>
         </view>
+        <button class="detail-button" data-id="{{item.id}}" bindtap="goDetail">详情</button>
+      </view>
+
+      <view class="code-row">
+        <button class="code-button" data-code="{{item.code}}" bindtap="copyCode">{{item.groupedCode}}</button>
+        <button class="copy-icon-button" data-code="{{item.code}}" bindtap="copyCode" aria-label="复制验证码">
+          <view class="copy-icon-back"></view>
+          <view class="copy-icon-front"></view>
+        </button>
         <view class="countdown-ring {{item.expiring ? 'is-expiring' : ''}}">
           <view class="countdown-hand" style="transform: rotate({{item.dotDegrees}}deg);">
             <view class="countdown-dot"></view>
@@ -48,16 +57,6 @@
             <view class="countdown-unit">秒</view>
           </view>
         </view>
-      </view>
-
-      <view class="code-row">
-        <button class="code-button" data-code="{{item.code}}" bindtap="copyCode">{{item.groupedCode}}</button>
-      </view>
-
-      <view class="card-actions">
-        <button class="action-button" data-code="{{item.code}}" bindtap="copyCode">复制</button>
-        <button class="action-button" data-id="{{item.id}}" bindtap="editAccount">编辑</button>
-        <button class="action-button danger-text" data-id="{{item.id}}" bindtap="confirmDelete">删除</button>
       </view>
     </view>
   </view>

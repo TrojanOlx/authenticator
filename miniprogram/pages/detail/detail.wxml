@@ -1,0 +1,59 @@
+<view class="page-shell detail-page">
+  <view class="detail-card {{expiring ? 'is-expiring' : ''}}">
+    <view class="detail-head">
+      <view class="detail-meta">
+        <view class="issuer">{{issuer}}</view>
+        <view class="account-name">{{accountName}}</view>
+      </view>
+      <view class="countdown-ring {{expiring ? 'is-expiring' : ''}}">
+        <view class="countdown-hand" style="transform: rotate({{dotDegrees}}deg);">
+          <view class="countdown-dot"></view>
+        </view>
+        <view class="countdown-inner">
+          <view class="countdown-number">{{remaining}}</view>
+          <view class="countdown-unit">秒</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="code-row">
+      <button class="code-button" bindtap="copyCode">{{groupedCode}}</button>
+      <button class="copy-icon-button" bindtap="copyCode" aria-label="复制验证码">
+        <view class="copy-icon-back"></view>
+        <view class="copy-icon-front"></view>
+      </button>
+    </view>
+  </view>
+
+  <view class="info-card">
+    <view class="info-row">
+      <view class="info-label">算法</view>
+      <view class="info-value">{{algorithm}}</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">位数</view>
+      <view class="info-value">{{digits}} 位</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">周期</view>
+      <view class="info-value">{{period}} 秒</view>
+    </view>
+  </view>
+
+  <view class="action-card">
+    <view class="action-row" hover-class="action-row-hover" bindtap="editAccount">
+      <view>
+        <view class="action-title">编辑</view>
+        <view class="action-copy">修改服务名称、账号或密钥</view>
+      </view>
+      <view class="action-arrow">›</view>
+    </view>
+    <view class="action-row" hover-class="action-row-hover" bindtap="confirmDelete">
+      <view>
+        <view class="action-title danger-text">删除</view>
+        <view class="action-copy">从云端移除这个动态口令</view>
+      </view>
+      <view class="action-arrow danger-text">›</view>
+    </view>
+  </view>
+</view>
