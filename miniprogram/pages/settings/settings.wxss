@@ -12,6 +12,7 @@
 
 .status-card {
   padding: 32rpx;
+  margin-bottom: 20rpx;
 }
 
 .status-main {
@@ -50,7 +51,7 @@
 
 .action-card {
   overflow: hidden;
-  margin: 24rpx 0;
+  margin-top: 20rpx;
 }
 
 .action-row {
@@ -61,7 +62,15 @@
   width: 100%;
   min-height: 104rpx;
   padding: 24rpx 28rpx;
-  text-align: left;
+}
+
+.action-row-hover {
+  background: #f8fafc;
+}
+
+.action-content {
+  min-width: 0;
+  flex: 1;
 }
 
 .action-row + .action-row {
@@ -88,10 +97,9 @@
 }
 
 .danger-row {
-  background: #fffafa;
+  background: #ffffff;
 }
 
 .info-card {
   padding: 28rpx;
-  margin-bottom: 20rpx;
 }

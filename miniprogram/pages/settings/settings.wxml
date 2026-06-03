@@ -9,25 +9,25 @@
     </view>
   </view>
 
+  <view class="info-card">
+    <view class="info-title">数据安全</view>
+    <view class="info-copy">验证码密钥加密保存在 Cloudflare D1 中。小程序只在当前会话内临时使用密钥生成验证码，不写入本地缓存。</view>
+  </view>
+
   <view class="action-card">
-    <button class="action-row" bindtap="relogin">
-      <view>
+    <view class="action-row" hover-class="action-row-hover" bindtap="relogin">
+      <view class="action-content">
         <view class="action-title">重新登录</view>
         <view class="action-copy">刷新微信登录状态</view>
       </view>
       <view class="action-arrow">›</view>
-    </button>
-    <button class="action-row danger-row" bindtap="clearSession">
-      <view>
+    </view>
+    <view class="action-row danger-row" hover-class="action-row-hover" bindtap="clearSession">
+      <view class="action-content">
         <view class="action-title danger-text">清除本地登录态</view>
         <view class="action-copy">不删除云端验证码数据</view>
       </view>
       <view class="action-arrow danger-text">›</view>
-    </button>
-  </view>
-
-  <view class="info-card">
-    <view class="info-title">数据安全</view>
-    <view class="info-copy">验证码密钥加密保存在 Cloudflare D1 中。小程序只在当前会话内临时使用密钥生成验证码，不写入本地缓存。</view>
+    </view>
   </view>
 </view>
