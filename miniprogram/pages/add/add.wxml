@@ -3,9 +3,10 @@
     <view class="intro-title">{{isEdit ? '编辑动态口令' : '添加动态口令'}}</view>
     <view class="preview-main">
       <view class="preview-code">{{previewCode}}</view>
-      <view
-        class="countdown-ring {{previewExpiring ? 'is-expiring' : ''}}"
-      >
+      <view class="countdown-ring {{previewExpiring ? 'is-expiring' : ''}}">
+        <view class="countdown-hand" style="transform: rotate({{previewDotDegrees}}deg);">
+          <view class="countdown-dot"></view>
+        </view>
         <view class="countdown-inner">
           <view class="countdown-number">{{previewRemaining}}</view>
           <view class="countdown-unit">秒</view>

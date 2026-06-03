@@ -43,6 +43,7 @@
 }
 
 .countdown-ring {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,7 +55,30 @@
   background: #f0f9ff;
 }
 
+.countdown-hand {
+  position: absolute;
+  inset: -6rpx;
+  border-radius: 50%;
+  transform-origin: center center;
+  transition: transform 950ms linear;
+}
+
+.countdown-dot {
+  position: absolute;
+  left: 50%;
+  top: -1rpx;
+  width: 16rpx;
+  height: 16rpx;
+  margin-left: -8rpx;
+  border: 4rpx solid #ffffff;
+  border-radius: 50%;
+  background: #0369a1;
+  box-sizing: border-box;
+}
+
 .countdown-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -82,6 +106,10 @@
 
 .countdown-ring.is-expiring .countdown-number {
   color: #f97316;
+}
+
+.countdown-ring.is-expiring .countdown-dot {
+  background: #f97316;
 }
 
 .countdown-ring.is-expiring {
