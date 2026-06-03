@@ -20,7 +20,9 @@ button::after {
 .page-shell {
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 32rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  padding: 32rpx 32rpx 24rpx;
+  padding-bottom: calc(24rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
 }
 
 .primary-button {
