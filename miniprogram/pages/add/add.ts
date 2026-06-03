@@ -16,6 +16,8 @@ interface AddData {
 }
 
 let formSecret = ''
+let existingSecret = ''
+let previewTimer: number | undefined
 
 Page<AddData, WechatMiniprogram.IAnyObject>({
   data: {
@@ -33,14 +35,25 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
 
   onLoad(query: Record<string, string | undefined>) {
     formSecret = ''
+    existingSecret = ''
     const id = query.id || ''
     if (id) {
       void this.loadForEdit(id)
     }
   },
 
+  onShow() {
+    this.startPreviewTicker()
+  },
+
+  onHide() {
+    this.stopPreviewTicker()
+  },
+
   onUnload() {
+    this.stopPreviewTicker()
     formSecret = ''
+    existingSecret = ''
   },
 
   async loadForEdit(id: string) {
@@ -51,6 +64,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
         wx.showToast({ title: '账号不存在', icon: 'none' })
         return
       }
+      existingSecret = account.secret
       this.setData({
         id: account.id,
         issuer: account.issuer,
@@ -78,6 +92,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
         try {
           const parsed = parseOtpAuthUri(result.result)
           formSecret = parsed.secret
+          existingSecret = ''
           this.setData({
             issuer: parsed.issuer,
             accountName: parsed.accountName,
@@ -111,6 +126,19 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
     this.updatePreview()
   },
 
+  startPreviewTicker() {
+    this.stopPreviewTicker()
+    this.updatePreview()
+    previewTimer = setInterval(() => this.updatePreview(), 1000) as unknown as number
+  },
+
+  stopPreviewTicker() {
+    if (previewTimer !== undefined) {
+      clearInterval(previewTimer)
+      previewTimer = undefined
+    }
+  },
+
   chooseAlgorithm(event: WechatMiniprogram.TouchEvent) {
     const value = String(event.currentTarget.dataset.value || 'SHA1') as TotpAlgorithm
     this.setData({ algorithm: value })
@@ -131,7 +159,8 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
 
   updatePreview() {
     try {
-      if (!formSecret || !validateBase32Secret(formSecret)) {
+      const previewSecret = formSecret || existingSecret
+      if (!previewSecret || !validateBase32Secret(previewSecret)) {
         this.setData({ previewCode: '------' })
         return
       }
@@ -198,7 +227,7 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
       id,
       issuer: this.data.issuer || 'Preview',
       accountName: this.data.accountName || 'Account',
-      secret: formSecret,
+      secret: formSecret || existingSecret,
       algorithm: this.data.algorithm,
       digits: this.data.digits,
       period: this.data.period,
