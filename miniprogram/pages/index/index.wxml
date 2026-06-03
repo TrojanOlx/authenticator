@@ -4,13 +4,11 @@
       <view class="eyebrow">TOTP Vault</view>
       <view class="title">身份动态口令</view>
     </view>
+    <button class="add-button" bindtap="goAdd">添加</button>
   </view>
 
-  <view class="toolbar">
-    <view class="search-wrap">
-      <input class="search-input" value="{{query}}" placeholder="搜索服务或账号" bindinput="onSearchInput" />
-    </view>
-    <button class="add-button" bindtap="goAdd">添加</button>
+  <view class="search-wrap">
+    <input class="search-input" value="{{query}}" placeholder="搜索服务或账号" bindinput="onSearchInput" />
   </view>
 
   <view class="sync-line" wx:if="{{lastSyncText}}">{{lastSyncText}}</view>
