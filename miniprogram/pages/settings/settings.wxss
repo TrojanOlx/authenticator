@@ -3,6 +3,7 @@
 }
 
 .status-card,
+.action-card,
 .info-card {
   border: 1rpx solid #e2e8f0;
   border-radius: 18rpx;
@@ -28,7 +29,8 @@
 }
 
 .status-copy,
-.info-copy {
+.info-copy,
+.action-copy {
   margin-top: 10rpx;
   color: #64748b;
   font-size: 26rpx;
@@ -46,15 +48,47 @@
   background: #22c55e;
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 16rpx;
+.action-card {
+  overflow: hidden;
   margin: 24rpx 0;
 }
 
-.row-button {
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
   width: 100%;
+  min-height: 104rpx;
+  padding: 24rpx 28rpx;
+  text-align: left;
+}
+
+.action-row + .action-row {
+  border-top: 1rpx solid #e2e8f0;
+}
+
+.action-title {
+  color: #0f172a;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.action-copy {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+}
+
+.action-arrow {
+  flex: none;
+  margin-left: 24rpx;
+  color: #94a3b8;
+  font-size: 44rpx;
+  line-height: 1;
+}
+
+.danger-row {
+  background: #fffafa;
 }
 
 .info-card {
