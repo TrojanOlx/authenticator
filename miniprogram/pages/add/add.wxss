@@ -20,12 +20,64 @@
   font-weight: 700;
 }
 
-.preview-code {
+.preview-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22rpx;
   margin: 22rpx 0 8rpx;
+}
+
+.preview-code {
+  min-width: 0;
+  flex: 1;
   color: #0f172a;
   font-size: 64rpx;
   font-weight: 800;
   letter-spacing: 0;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.countdown-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  background: #e2e8f0;
+}
+
+.countdown-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.countdown-number {
+  color: #0369a1;
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.countdown-unit {
+  margin-top: 4rpx;
+  color: #64748b;
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown-ring.is-expiring .countdown-number {
+  color: #f97316;
 }
 
 .preview-copy {

@@ -11,6 +11,9 @@ interface AddData {
   digits: 6 | 7 | 8
   period: 30 | 60
   previewCode: string
+  previewRemaining: number
+  previewProgress: number
+  previewExpiring: boolean
   saving: boolean
   isEdit: boolean
 }
@@ -29,6 +32,9 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
     digits: 6,
     period: 30,
     previewCode: '------',
+    previewRemaining: 0,
+    previewProgress: 0,
+    previewExpiring: false,
     saving: false,
     isEdit: false,
   },
@@ -143,14 +149,29 @@ Page<AddData, WechatMiniprogram.IAnyObject>({
     try {
       const previewSecret = formSecret || existingSecret
       if (!previewSecret || !validateBase32Secret(previewSecret)) {
-        this.setData({ previewCode: '------' })
+        this.setData({
+          previewCode: '------',
+          previewRemaining: 0,
+          previewProgress: 0,
+          previewExpiring: false,
+        })
         return
       }
       const account = this.buildFormAccount('preview')
       const preview = generateTotp(account)
-      this.setData({ previewCode: preview.groupedCode })
+      this.setData({
+        previewCode: preview.groupedCode,
+        previewRemaining: preview.remaining,
+        previewProgress: preview.progress,
+        previewExpiring: preview.remaining <= 5,
+      })
     } catch (_error) {
-      this.setData({ previewCode: '------' })
+      this.setData({
+        previewCode: '------',
+        previewRemaining: 0,
+        previewProgress: 0,
+        previewExpiring: false,
+      })
     }
   },
 

@@ -1,7 +1,18 @@
 <view class="page-shell add-page">
   <view class="intro-card">
     <view class="intro-title">{{isEdit ? '编辑动态口令' : '添加动态口令'}}</view>
-    <view class="preview-code">{{previewCode}}</view>
+    <view class="preview-main">
+      <view class="preview-code">{{previewCode}}</view>
+      <view
+        class="countdown-ring {{previewExpiring ? 'is-expiring' : ''}}"
+        style="background: conic-gradient({{previewExpiring ? '#f97316' : '#0369a1'}} {{previewProgress}}%, #e2e8f0 0);"
+      >
+        <view class="countdown-inner">
+          <view class="countdown-number">{{previewRemaining}}</view>
+          <view class="countdown-unit">秒</view>
+        </view>
+      </view>
+    </view>
     <view class="preview-copy">{{hasSecret || isEdit ? '口令会随时间自动刷新' : '扫描二维码或输入密钥后显示预览'}}</view>
     <button class="secondary-button scan-action" bindtap="scanQrCode">扫描二维码</button>
   </view>
