@@ -1,8 +1,8 @@
 .add-page {
   padding-top: 32rpx;
-  padding-bottom: 120rpx;
-  padding-bottom: calc(120rpx + constant(safe-area-inset-bottom));
-  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+  padding-bottom: 104rpx;
+  padding-bottom: calc(104rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(104rpx + env(safe-area-inset-bottom));
 }
 
 .intro-card,
@@ -221,9 +221,9 @@
   bottom: 0;
   z-index: 20;
   box-sizing: border-box;
-  padding: 12rpx 32rpx 12rpx;
-  padding-bottom: calc(12rpx + constant(safe-area-inset-bottom));
-  padding-bottom: calc(12rpx + env(safe-area-inset-bottom));
+  padding: 8rpx 32rpx 4rpx;
+  padding-bottom: calc(4rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(4rpx + env(safe-area-inset-bottom));
   border-top: 1rpx solid #e2e8f0;
   background: rgba(246, 248, 251, 0.96);
 }
