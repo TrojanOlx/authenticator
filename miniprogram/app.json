@@ -6,8 +6,8 @@
   ],
   "window": {
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "Authenticator",
-    "navigationBarBackgroundColor": "#0369A1"
+    "navigationBarTitleText": "身份动态口令",
+    "navigationBarBackgroundColor": "#0B1220"
   },
   "style": "v2",
   "componentFramework": "glass-easel",
